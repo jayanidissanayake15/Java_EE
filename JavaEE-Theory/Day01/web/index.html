@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+
+<button id="btn-ajax-get">
+    GET
+</button>
+<button id="btn-ajax-post">
+    POST
+</button>
+<button id="btn-ajax-put">
+    PUT
+</button>
+<button id="btn-ajax-delete">
+    DELETE
+</button>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<script>
+    // $("#btn-ajax-get").click(function () {
+    //     $.ajax({
+    //         url: 'http://localhost:8080/Day01_war_exploded/hello',
+    //         method: 'GET',
+    //         async: false,
+    //         success: function (response) { // parameter is the response from the server
+    //             console.log(response);
+    //         },
+
+            error: function () {
+                console.log("Error Occurred");
+            }
+        })
+    });
+</script>
+
+
+<script>
+    $("#btn-ajax-post").click(function () {
+        $.ajax({
+            url: 'http://localhost:8080/Day01_war_exploded/hello',
+            method: 'POST',
+            async: false,
+            success: function (response) { // parameter is the response from the server
+                console.log(response);
+            },
+
+            error: function () {
+                console.log("Error Occurred");
+            }
+        })
+    });
+</script>
+
+
+
+<script>
+    $("#btn-ajax-put").click(function () {
+        $.ajax({
+            url: 'http://localhost:8080/Day01_war_exploded/hello',
+            method: 'PUT',
+            async: false,
+            success: function (response) { // parameter is the response from the server
+                console.log(response);
+            },
+
+            error: function () {
+                console.log("Error Occurred");
+            }
+        })
+    });
+</script>
+<script>
+    $("#btn-ajax-delete").click(function () {
+        $.ajax({
+            url: 'http://localhost:8080/Day01_war_exploded/hello',
+            method: 'DELETE',
+            async: false,
+            success: function (response) { // parameter is the response from the server
+                console.log(response);
+            },
+
+            error: function () {
+                console.log("Error Occurred");
+            }
+        })
+    });
+</script>
+
+</body>
+</html>

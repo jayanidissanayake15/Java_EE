@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Customer Management</title>
+
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        input { margin: 5px; padding: 8px; }
+        button { padding: 8px 15px; margin: 5px; cursor: pointer; }
+        table { width: 60%; margin-top: 20px; border-collapse: collapse; }
+        table, th, td { border: 1px solid black; }
+        th, td { padding: 10px; text-align: left; }
+    </style>
+</head>
+
+<body>
+
+<h1>Customer Management</h1>
+
+<div>
+    <input type="text" id="cid" placeholder="Enter your Id">
+    <input type="text" id="cname" placeholder="Enter your Name">
+    <input type="text" id="caddress" placeholder="Enter your Address">
+
+    <button id="save-customer">Save</button>
+    <button id="update-customer">Update</button>
+    <button id="delete-customer">Delete</button>
+</div>
+
+<button id="get-all-customers">Get All Customers</button>
+
+<div id="content">
+    <table id="customer-table">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Address</th>
+        </tr>
+        </thead>
+        <tbody id="table-body">
+        </tbody>
+    </table>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<script>
+
+    $('#save-customer').click(function () {
+        $.ajax({
+            url: "http://localhost:8080/Day2_Application_war_exploded/customer",
+            method: "POST",
+            data: {
+                id: $('#cid').val(),
+                name: $('#cname').val(),
+                address: $('#caddress').val()
+            },
+            success: function (res) {
+                alert(res);
+            }
+        });
+    });
+
+    $('#update-customer').click(function () {
+        let id = $('#cid').val();
+        let name = $('#cname').val();
+        let address = $('#caddress').val();
+
+        $.ajax({
+            url: "http://localhost:8080/Day2_Application_war_exploded/customer?id=" +
+                id + "&name=" + name + "&address=" + address,
+            method: "PUT",
+            success: function (res) {
+                alert(res);
+            }
+        });
+    });
+
+    $('#delete-customer').click(function () {
+        let id = $('#cid').val();
+
+        $.ajax({
+            url: "http://localhost:8080/Day2_Application_war_exploded/customer?id=" + id,
+            method: "DELETE",
+            success: function (res) {
+                alert(res);
+            }
+        });
+    });
+
+    $('#get-all-customers').click(function () {
+        $.ajax({
+            url: "http://localhost:8080/Day2_Application_war_exploded/customer",
+            method: "GET",
+            success: function (response) {
+                $('#table-body').html(response);
+            }
+        });
+    });
+
+</script>
+
+</body>
+</html>
